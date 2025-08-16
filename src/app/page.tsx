@@ -48,14 +48,14 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-          <div className="relative h-80 w-full rounded-xl overflow-hidden shadow-2xl bg-card/50">
+          <div className="relative h-80 w-full rounded-xl overflow-hidden shadow-2xl">
              <Image src="https://placehold.co/600x400.png" alt="Team Collaboration" layout="fill" objectFit="cover" data-ai-hint="team collaboration" />
              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
           </div>
         </div>
       </section>
 
-      <section id="services" className="py-20 lg:py-32 bg-card/50">
+      <section id="services" className="py-20 lg:py-32">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl lg:text-4xl font-headline font-bold mb-4">Our Services</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-12 text-lg">From initial concept to final deployment, we provide comprehensive services to bring your digital products to life.</p>
@@ -128,7 +128,7 @@ export default function Home() {
           </div>
       </section>
       
-      <section id="portfolio" className="py-20 lg:py-32 bg-card/50">
+      <section id="portfolio" className="py-20 lg:py-32">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl lg:text-4xl font-headline font-bold text-center mb-12">Featured Projects</h2>
           <div className="grid md:grid-cols-2 gap-8">
