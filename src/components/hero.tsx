@@ -145,9 +145,6 @@ export function Hero() {
             <Link href="/contact">Contact Us</Link>
           </Button>
         </div>
-        <button onClick={scrollToContent} className="absolute bottom-12 animate-bounce">
-            <ChevronDown className="h-8 w-8 text-muted-foreground" />
-        </button>
       </div>
     </section>
   );
