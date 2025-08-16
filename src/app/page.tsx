@@ -15,6 +15,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 const processSteps = [
     { icon: Search, title: "Discovery & Strategy", description: "We start by understanding your vision, goals, and target audience to create a tailored project roadmap." },
@@ -50,7 +51,7 @@ export default function Home() {
           </div>
           <div className="relative h-80 w-full rounded-xl overflow-hidden shadow-2xl">
              <Image src="https://placehold.co/600x400.png" alt="Team Collaboration" layout="fill" objectFit="cover" data-ai-hint="team collaboration" />
-             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+             <div className="absolute inset-0 bg-gradient-to-t from-background/0 via-transparent to-transparent"></div>
           </div>
         </div>
       </section>
@@ -61,7 +62,7 @@ export default function Home() {
           <p className="text-muted-foreground max-w-2xl mx-auto mb-12 text-lg">From initial concept to final deployment, we provide comprehensive services to bring your digital products to life.</p>
           <div className="grid md:grid-cols-3 gap-8">
             {SERVICES.slice(0, 3).map((service) => (
-              <Card key={service.title} className="bg-background/50 text-center p-8 border-2 border-transparent hover:border-primary transition-all duration-300 transform hover:-translate-y-2">
+              <Card key={service.title} className="bg-transparent text-center p-8 border-2 border-border/50 hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
                 <div className="mb-4 inline-block p-4 bg-primary/10 rounded-full">
                   <service.icon className="w-8 h-8 text-primary" />
                 </div>
@@ -70,7 +71,7 @@ export default function Home() {
               </Card>
             ))}
           </div>
-           <Button asChild size="lg" variant="outline" className="mt-12 group">
+           <Button asChild size="lg" variant="outline" className="mt-12 group bg-transparent hover:bg-primary/10">
               <Link href="/services">
                 Explore All Services <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -84,44 +85,20 @@ export default function Home() {
               <p className="text-muted-foreground max-w-2xl mx-auto mb-24 text-lg text-center">We follow a structured and transparent process to ensure your project's success from start to finish.</p>
 
               <div className="relative">
-                  <div className="absolute left-1/2 -translate-x-1/2 top-0 h-full w-[2px] bg-border overflow-visible">
-                      <div className="absolute top-0 h-1/3 w-full">
-                          <svg width="100%" height="100%" viewBox="0 0 2 300" preserveAspectRatio="none">
-                              <path d="M 1 0 V 300" stroke="url(#line-gradient)" strokeWidth="2" fill="none" />
-                          </svg>
-                      </div>
-                      <div className="absolute top-1/3 h-1/3 w-full">
-                          <svg width="100%" height="100%" viewBox="0 0 2 300" preserveAspectRatio="none">
-                              <path d="M 1 0 V 300" stroke="url(#line-gradient)" strokeWidth="2" fill="none" />
-                          </svg>
-                      </div>
-                      <div className="absolute top-2/3 h-1/3 w-full">
-                           <svg width="100%" height="100%" viewBox="0 0 2 300" preserveAspectRatio="none">
-                              <path d="M 1 0 V 300" stroke="url(#line-gradient)" strokeWidth="2" fill="none" />
-                          </svg>
-                      </div>
-                       <defs>
-                          <linearGradient id="line-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                              <stop offset="0%" stopColor="hsl(var(--primary))" />
-                              <stop offset="100%" stopColor="hsl(var(--accent))" />
-                          </linearGradient>
-                      </defs>
-                  </div>
-
+                  <div className="absolute left-1/2 -translate-x-1/2 top-0 h-full w-[2px] bg-border/50"></div>
+                  
                   {processSteps.map((step, index) => (
-                      <div key={index} className={`relative mb-24 flex items-center ${index % 2 === 0 ? 'lg:flex-row-reverse lg:text-right' : 'lg:text-left'}`}>
-                          <div className="flex-1 lg:w-5/12">
-                              <div className={`p-8 rounded-lg bg-card/50 shadow-lg hover:shadow-primary/20 transition-shadow ${index % 2 === 0 ? 'lg:mr-16' : 'lg:ml-16'}`}>
+                      <div key={index} className={`mb-16 flex items-center w-full`}>
+                          <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                               <Card className="p-6 bg-transparent border-border/50 hover:shadow-primary/20 hover:shadow-lg transition-shadow">
                                   <h3 className="text-2xl font-headline font-bold mb-3 text-primary">{step.title}</h3>
                                   <p className="text-muted-foreground">{step.description}</p>
-                              </div>
+                              </Card>
                           </div>
-                          <div className="hidden lg:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
-                               <div className="relative z-10 flex items-center justify-center w-24 h-24 rounded-full bg-background border-4 border-primary shadow-lg shadow-primary/20">
-                                  <step.icon className="w-12 h-12 text-primary" />
-                              </div>
+                          <div className="absolute left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-background border-4 border-primary flex items-center justify-center shadow-lg shadow-primary/30">
+                              <step.icon className="w-8 h-8 text-primary" />
                           </div>
-                          <div className="hidden lg:block w-5/12"></div>
+                           <div className={`w-1/2 ${index % 2 === 0 ? 'pl-8' : 'pr-8'}`}></div>
                       </div>
                   ))}
               </div>
@@ -134,7 +111,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8">
             {PROJECTS.slice(0, 2).map((project) => (
               <Link href={`/portfolio/${project.id}`} key={project.id} className="group block">
-                <Card className="overflow-hidden h-full flex flex-col bg-background/50">
+                <Card className="overflow-hidden h-full flex flex-col bg-transparent border-2 border-border/50 hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
                   <div className="relative h-60 w-full overflow-hidden">
                     <Image
                       src={project.imageUrl}
@@ -165,6 +142,13 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl lg:text-4xl font-headline font-bold text-center mb-12">What Our Clients Say</h2>
           <Carousel
+            plugins={[
+                Autoplay({
+                  delay: 3000,
+                  stopOnInteraction: true,
+                  stopOnMouseEnter: true,
+                }),
+              ]}
             opts={{
               align: "start",
               loop: true,
@@ -174,7 +158,7 @@ export default function Home() {
             <CarouselContent>
               {testimonials.map((testimonial, index) => (
                 <CarouselItem key={index} className="md:basis-1/2">
-                   <Card className="h-full p-8 bg-card/50 flex flex-col justify-center">
+                   <Card className="h-full p-8 bg-transparent border-border/50 flex flex-col justify-center">
                     <blockquote className="text-lg text-muted-foreground mb-6 flex-grow">"{testimonial.quote}"</blockquote>
                     <div className="flex items-center">
                       <Avatar className="w-12 h-12 mr-4 border-2 border-primary">
