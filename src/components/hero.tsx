@@ -1,12 +1,13 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import * as THREE from "three";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
-export function Hero() {
+export function AnimatedBackground() {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,9 +32,9 @@ export function Hero() {
 
     for (let i = 0; i < particlesCount; i++) {
       const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 10;
-      positions[i3 + 1] = (Math.random() - 0.5) * 10;
-      positions[i3 + 2] = (Math.random() - 0.5) * 10;
+      positions[i3] = (Math.random() - 0.5) * 15;
+      positions[i3 + 1] = (Math.random() - 0.5) * 15;
+      positions[i3 + 2] = (Math.random() - 0.5) * 15;
 
       const mixedColor = primaryColor.clone().lerp(accentColor, Math.random());
       colors[i3] = mixedColor.r;
@@ -57,13 +58,20 @@ export function Hero() {
     scene.add(particleSystem);
     camera.position.z = 5;
 
-    // Mouse tracking
+    // Mouse tracking and scroll
     const mouse = new THREE.Vector2();
+    let scrollY = window.scrollY;
+
     const handleMouseMove = (event: MouseEvent) => {
       mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
       mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
     };
+    const handleScroll = () => {
+        scrollY = window.scrollY;
+    };
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('scroll', handleScroll);
+
 
     // Animation loop
     const clock = new THREE.Clock();
@@ -74,10 +82,13 @@ export function Hero() {
       // Animate particles
       particleSystem.rotation.y = elapsedTime * 0.1;
       particleSystem.rotation.x = elapsedTime * 0.05;
+      
+      // Move camera with scroll
+      camera.position.y = -scrollY * 0.002;
 
       // Animate camera to follow mouse
-      camera.position.x += (mouse.x * 0.5 - camera.position.x) * 0.05;
-      camera.position.y += (mouse.y * 0.5 - camera.position.y) * 0.05;
+      camera.position.x += (mouse.x * 0.5 - camera.position.x) * 0.02;
+      camera.position.z = 5 + scrollY * 0.003;
       camera.lookAt(scene.position);
 
       renderer.render(scene, camera);
@@ -95,6 +106,7 @@ export function Hero() {
     // Cleanup
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
       if (currentMount) {
         currentMount.removeChild(renderer.domElement);
@@ -102,13 +114,22 @@ export function Hero() {
     };
   }, []);
 
+  return <div ref={mountRef} className="fixed top-0 left-0 w-full h-screen -z-10" />
+}
+
+
+export function Hero() {
+  const scrollToContent = () => {
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) {
+      aboutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   return (
     <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
-      <div ref={mountRef} className="absolute top-0 left-0 w-full h-full z-0" />
-      <div className="absolute inset-0 bg-background/50 z-0"></div>
-       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background z-0"></div>
-      <div className="relative z-10 p-4">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tighter">
+      <div className="relative z-10 p-4 flex flex-col items-center">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-400">
           Weaving Digital Dreams
         </h1>
         <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground mb-8">
@@ -124,6 +145,9 @@ export function Hero() {
             <Link href="/contact">Contact Us</Link>
           </Button>
         </div>
+        <button onClick={scrollToContent} className="absolute bottom-12 animate-bounce">
+            <ChevronDown className="h-8 w-8 text-muted-foreground" />
+        </button>
       </div>
     </section>
   );
