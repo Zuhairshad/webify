@@ -129,7 +129,7 @@ export function Hero() {
   return (
     <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
       <div className="relative z-10 p-4 flex flex-col items-center">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-400">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-400">
           Weaving Digital Dreams
         </h1>
         <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground mb-8">
