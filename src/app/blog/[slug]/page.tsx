@@ -40,7 +40,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <div className="flex items-center space-x-4 text-muted-foreground">
               <div className="flex items-center space-x-2">
                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={`https://placehold.co/40x40.png`} data-ai-hint="portrait" />
+                    <AvatarImage src={`https://placehold.co/40x40.png`} data-ai-hint="person portrait" />
                     <AvatarFallback>{post.author.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span>{post.author}</span>
