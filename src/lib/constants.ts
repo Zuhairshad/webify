@@ -81,6 +81,12 @@ export const PROJECTS = [
   },
 ];
 
+export const TESTIMONIALS = [
+  { name: "Sarah Johnson", company: "Nova Enterprises", quote: "EtherealTech transformed our vision into a stunning reality. Their attention to detail and commitment to quality is unparalleled.", avatar: "https://placehold.co/100x100.png", hint: "woman portrait" },
+  { name: "Michael Chen", company: "CyberScape Inc.", quote: "The team's technical expertise and creative problem-solving were instrumental in launching our new platform ahead of schedule.", avatar: "https://placehold.co/100x100.png", hint: "man portrait" },
+  { name: "Jessica Williams", company: "QuantumLeap", quote: "Working with EtherealTech was a dream. They are not just coders, they are true partners in innovation. Their process is transparent and their execution is flawless.", avatar: "https://placehold.co/100x100.png", hint: "woman portrait" },
+];
+
 export const BLOG_POSTS = [
   {
     slug: "the-rise-of-3d-on-the-web",

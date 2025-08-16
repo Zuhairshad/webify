@@ -6,16 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Code, Palette, Rocket, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { PROJECTS, SERVICES } from "@/lib/constants";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
+import { PROJECTS, SERVICES, TESTIMONIALS } from "@/lib/constants";
+import { TestimonialsCarousel } from "@/components/testimonials-carousel";
 
 const processSteps = [
     { icon: Search, title: "Discovery & Strategy", description: "We start by understanding your vision, goals, and target audience to create a tailored project roadmap." },
@@ -24,18 +16,11 @@ const processSteps = [
     { icon: Rocket, title: "Launch & Growth", description: "We deploy your application and provide ongoing support to ensure a successful launch and continuous improvement." },
 ]
 
-const testimonials = [
-  { name: "Sarah Johnson", company: "Nova Enterprises", quote: "EtherealTech transformed our vision into a stunning reality. Their attention to detail and commitment to quality is unparalleled.", avatar: "https://placehold.co/100x100.png", hint: "woman portrait" },
-  { name: "Michael Chen", company: "CyberScape Inc.", quote: "The team's technical expertise and creative problem-solving were instrumental in launching our new platform ahead of schedule.", avatar: "https://placehold.co/100x100.png", hint: "man portrait" },
-  { name: "Jessica Williams", company: "QuantumLeap", quote: "Working with EtherealTech was a dream. They are not just coders, they are true partners in innovation. Their process is transparent and their execution is flawless.", avatar: "https://placehold.co/100x100.png", hint: "woman portrait" },
-]
-
 export default function Home() {
   return (
     <div className="flex flex-col">
       <Hero />
-      <div className="z-10">
-
+      
       <section id="about" className="py-20 lg:py-32 container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
@@ -141,45 +126,9 @@ export default function Home() {
        <section id="testimonials" className="py-20 lg:py-32">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl lg:text-4xl font-headline font-bold text-center mb-12">What Our Clients Say</h2>
-          <Carousel
-            plugins={[
-                Autoplay({
-                  delay: 3000,
-                  stopOnInteraction: true,
-                  stopOnMouseEnter: true,
-                }),
-              ]}
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full max-w-4xl mx-auto"
-          >
-            <CarouselContent>
-              {testimonials.map((testimonial, index) => (
-                <CarouselItem key={index} className="md:basis-1/2">
-                   <Card className="h-full p-8 bg-transparent border-border/50 flex flex-col justify-center">
-                    <blockquote className="text-lg text-muted-foreground mb-6 flex-grow">"{testimonial.quote}"</blockquote>
-                    <div className="flex items-center">
-                      <Avatar className="w-12 h-12 mr-4 border-2 border-primary">
-                          <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint}/>
-                          <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="font-bold text-foreground">{testimonial.name}</p>
-                        <p className="text-sm text-accent font-headline">{testimonial.company}</p>
-                      </div>
-                    </div>
-                  </Card>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
+          <TestimonialsCarousel testimonials={TESTIMONIALS} />
         </div>
        </section>
-       </div>
     </div>
   );
 }
