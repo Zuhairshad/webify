@@ -1,4 +1,5 @@
 
+
 import { Hero } from "@/components/hero";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,7 +33,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <Hero />
-      <div className="z-10 bg-background/80 backdrop-blur-sm">
+      <div className="z-10">
 
       <section id="about" className="py-20 lg:py-32 container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -47,7 +48,7 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-          <div className="relative h-80 w-full rounded-xl overflow-hidden shadow-2xl">
+          <div className="relative h-80 w-full rounded-xl overflow-hidden shadow-2xl bg-card/50">
              <Image src="https://placehold.co/600x400.png" alt="Team Collaboration" layout="fill" objectFit="cover" data-ai-hint="team collaboration" />
              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
           </div>
@@ -78,38 +79,53 @@ export default function Home() {
       </section>
 
       <section id="process" className="py-20 lg:py-32 overflow-hidden">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl lg:text-4xl font-bold text-center mb-4">Our Process</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-24 text-lg text-center">We follow a structured and transparent process to ensure your project's success from start to finish.</p>
-          
-          <div className="relative">
-            {/* Horizontal Connectors */}
-            <div className="hidden lg:block absolute top-1/2 left-0 w-full h-0.5">
-                <div className="absolute top-0 left-1/4 w-1/4 h-full bg-border"></div>
-                <div className="absolute top-0 right-1/4 w-1/4 h-full bg-border"></div>
-            </div>
-            {/* Vertical Connectors */}
-            <div className="hidden lg:block absolute top-0 left-1/2 w-full h-full">
-                 <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-1/4 w-0.5 bg-border"></div>
-            </div>
+          <div className="container mx-auto px-4">
+              <h2 className="text-3xl lg:text-4xl font-bold text-center mb-4">Our Process</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto mb-24 text-lg text-center">We follow a structured and transparent process to ensure your project's success from start to finish.</p>
 
-            <div className="relative grid grid-cols-1 lg:grid-cols-4 gap-y-20 gap-x-8">
-              {processSteps.map((step, index) => (
-                <div key={index} className={`relative flex flex-col items-center text-center ${
-                    index === 1 ? 'lg:pt-24' : ''
-                } ${
-                    index === 2 ? 'lg:pt-0' : ''
-                }`}>
-                   <div className="relative z-10 flex items-center justify-center w-24 h-24 rounded-full bg-background border-2 border-primary mb-6 shadow-lg shadow-primary/20">
-                      <step.icon className="w-12 h-12 text-primary" />
+              <div className="relative">
+                  <div className="absolute left-1/2 -translate-x-1/2 top-0 h-full w-[2px] bg-border overflow-visible">
+                      <div className="absolute top-0 h-1/3 w-full">
+                          <svg width="100%" height="100%" viewBox="0 0 2 300" preserveAspectRatio="none">
+                              <path d="M 1 0 V 300" stroke="url(#line-gradient)" strokeWidth="2" fill="none" />
+                          </svg>
+                      </div>
+                      <div className="absolute top-1/3 h-1/3 w-full">
+                          <svg width="100%" height="100%" viewBox="0 0 2 300" preserveAspectRatio="none">
+                              <path d="M 1 0 V 300" stroke="url(#line-gradient)" strokeWidth="2" fill="none" />
+                          </svg>
+                      </div>
+                      <div className="absolute top-2/3 h-1/3 w-full">
+                           <svg width="100%" height="100%" viewBox="0 0 2 300" preserveAspectRatio="none">
+                              <path d="M 1 0 V 300" stroke="url(#line-gradient)" strokeWidth="2" fill="none" />
+                          </svg>
+                      </div>
+                       <defs>
+                          <linearGradient id="line-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                              <stop offset="0%" stopColor="hsl(var(--primary))" />
+                              <stop offset="100%" stopColor="hsl(var(--accent))" />
+                          </linearGradient>
+                      </defs>
                   </div>
-                  <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
-                  <p className="text-muted-foreground px-4">{step.description}</p>
-                </div>
-              ))}
-            </div>
+
+                  {processSteps.map((step, index) => (
+                      <div key={index} className={`relative mb-24 flex items-center ${index % 2 === 0 ? 'lg:flex-row-reverse lg:text-right' : 'lg:text-left'}`}>
+                          <div className="flex-1 lg:w-5/12">
+                              <div className={`p-8 rounded-lg bg-card/50 shadow-lg hover:shadow-primary/20 transition-shadow ${index % 2 === 0 ? 'lg:mr-16' : 'lg:ml-16'}`}>
+                                  <h3 className="text-2xl font-bold mb-3 text-primary">{step.title}</h3>
+                                  <p className="text-muted-foreground">{step.description}</p>
+                              </div>
+                          </div>
+                          <div className="hidden lg:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
+                               <div className="relative z-10 flex items-center justify-center w-24 h-24 rounded-full bg-background border-4 border-primary shadow-lg shadow-primary/20">
+                                  <step.icon className="w-12 h-12 text-primary" />
+                              </div>
+                          </div>
+                          <div className="hidden lg:block w-5/12"></div>
+                      </div>
+                  ))}
+              </div>
           </div>
-        </div>
       </section>
       
       <section id="portfolio" className="py-20 lg:py-32 bg-card/50">
