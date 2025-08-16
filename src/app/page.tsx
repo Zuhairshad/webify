@@ -38,7 +38,7 @@ export default function Home() {
       <section id="about" className="py-20 lg:py-32 container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">Who We Are</h2>
+            <h2 className="text-3xl lg:text-4xl font-headline font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">Who We Are</h2>
             <p className="text-muted-foreground mb-6 text-lg">
               EtherealTech is a collective of visionary developers, designers, and strategists dedicated to pushing the boundaries of digital innovation. We believe in the power of technology to create transformative experiences. Our mission is to partner with ambitious brands to build software that is not only functional but truly unforgettable.
             </p>
@@ -57,7 +57,7 @@ export default function Home() {
 
       <section id="services" className="py-20 lg:py-32 bg-card/50">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4">Our Services</h2>
+          <h2 className="text-3xl lg:text-4xl font-headline font-bold mb-4">Our Services</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-12 text-lg">From initial concept to final deployment, we provide comprehensive services to bring your digital products to life.</p>
           <div className="grid md:grid-cols-3 gap-8">
             {SERVICES.slice(0, 3).map((service) => (
@@ -65,7 +65,7 @@ export default function Home() {
                 <div className="mb-4 inline-block p-4 bg-primary/10 rounded-full">
                   <service.icon className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+                <h3 className="text-xl font-headline font-bold mb-2">{service.title}</h3>
                 <p className="text-muted-foreground">{service.description.substring(0,100)}...</p>
               </Card>
             ))}
@@ -80,7 +80,7 @@ export default function Home() {
 
       <section id="process" className="py-20 lg:py-32 overflow-hidden">
           <div className="container mx-auto px-4">
-              <h2 className="text-3xl lg:text-4xl font-bold text-center mb-4">Our Process</h2>
+              <h2 className="text-3xl lg:text-4xl font-headline font-bold text-center mb-4">Our Process</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto mb-24 text-lg text-center">We follow a structured and transparent process to ensure your project's success from start to finish.</p>
 
               <div className="relative">
@@ -112,7 +112,7 @@ export default function Home() {
                       <div key={index} className={`relative mb-24 flex items-center ${index % 2 === 0 ? 'lg:flex-row-reverse lg:text-right' : 'lg:text-left'}`}>
                           <div className="flex-1 lg:w-5/12">
                               <div className={`p-8 rounded-lg bg-card/50 shadow-lg hover:shadow-primary/20 transition-shadow ${index % 2 === 0 ? 'lg:mr-16' : 'lg:ml-16'}`}>
-                                  <h3 className="text-2xl font-bold mb-3 text-primary">{step.title}</h3>
+                                  <h3 className="text-2xl font-headline font-bold mb-3 text-primary">{step.title}</h3>
                                   <p className="text-muted-foreground">{step.description}</p>
                               </div>
                           </div>
@@ -130,7 +130,7 @@ export default function Home() {
       
       <section id="portfolio" className="py-20 lg:py-32 bg-card/50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl lg:text-4xl font-bold text-center mb-12">Featured Projects</h2>
+          <h2 className="text-3xl lg:text-4xl font-headline font-bold text-center mb-12">Featured Projects</h2>
           <div className="grid md:grid-cols-2 gap-8">
             {PROJECTS.slice(0, 2).map((project) => (
               <Link href={`/portfolio/${project.id}`} key={project.id} className="group block">
@@ -146,7 +146,7 @@ export default function Home() {
                     />
                   </div>
                   <CardHeader>
-                    <CardTitle className="group-hover:text-primary transition-colors">{project.title}</CardTitle>
+                    <CardTitle className="group-hover:text-primary transition-colors font-headline">{project.title}</CardTitle>
                     <p className="text-muted-foreground pt-2">{project.description}</p>
                   </CardHeader>
                 </Card>
@@ -163,7 +163,7 @@ export default function Home() {
       
        <section id="testimonials" className="py-20 lg:py-32">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl lg:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
+          <h2 className="text-3xl lg:text-4xl font-headline font-bold text-center mb-12">What Our Clients Say</h2>
           <Carousel
             opts={{
               align: "start",
@@ -183,7 +183,7 @@ export default function Home() {
                       </Avatar>
                       <div>
                         <p className="font-bold text-foreground">{testimonial.name}</p>
-                        <p className="text-sm text-accent">{testimonial.company}</p>
+                        <p className="text-sm text-accent font-headline">{testimonial.company}</p>
                       </div>
                     </div>
                   </Card>

@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,7 +31,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           />
         </div>
         <CardHeader>
-          <CardTitle className="text-xl">{project.title}</CardTitle>
+          <CardTitle className="text-xl font-headline">{project.title}</CardTitle>
           <CardDescription className="pt-2">{project.description}</CardDescription>
         </CardHeader>
         <CardContent>

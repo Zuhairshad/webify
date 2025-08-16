@@ -1,3 +1,4 @@
+
 import { ContactForm } from "@/components/contact-form";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, MapPin, Phone } from "lucide-react";
@@ -13,7 +14,7 @@ export default function ContactPage() {
 
       <div className="container mx-auto px-4 py-20 relative z-10">
         <header className="text-center mb-20">
-          <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent mb-4">
+          <h1 className="text-4xl md:text-6xl font-headline font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent mb-4">
             Get in Touch
           </h1>
           <p className="max-w-3xl mx-auto text-lg text-muted-foreground">
@@ -28,7 +29,7 @@ export default function ContactPage() {
                 <MapPin className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold">Our Office</h3>
+                <h3 className="text-xl font-headline font-semibold">Our Office</h3>
                 <p className="text-muted-foreground">123 Ethereal Way, Digital City, 90210</p>
               </div>
             </Card>
@@ -37,7 +38,7 @@ export default function ContactPage() {
                 <Mail className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold">Email Us</h3>
+                <h3 className="text-xl font-headline font-semibold">Email Us</h3>
                 <p className="text-muted-foreground">hello@etherealtech.dev</p>
               </div>
             </Card>
@@ -46,7 +47,7 @@ export default function ContactPage() {
                 <Phone className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold">Call Us</h3>
+                <h3 className="text-xl font-headline font-semibold">Call Us</h3>
                 <p className="text-muted-foreground">(123) 456-7890</p>
               </div>
             </Card>
@@ -55,7 +56,7 @@ export default function ContactPage() {
           <div>
             <Card>
               <CardContent className="p-8">
-                <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
+                <h2 className="text-2xl font-headline font-bold mb-6">Send a Message</h2>
                 <ContactForm />
               </CardContent>
             </Card>

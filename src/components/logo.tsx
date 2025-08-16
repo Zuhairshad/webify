@@ -1,9 +1,10 @@
+
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("flex items-center gap-2 text-2xl font-bold group", className)}>
+    <Link href="/" className={cn("flex items-center gap-2 text-2xl font-bold group font-headline", className)}>
       <svg
         width="32"
         height="32"

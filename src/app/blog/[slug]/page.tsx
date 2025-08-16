@@ -1,3 +1,4 @@
+
 import { BLOG_POSTS } from '@/lib/constants';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -35,7 +36,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <article>
           <header className="mb-12">
             <Badge variant="default" className="mb-4">{post.category}</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">{post.title}</h1>
+            <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 leading-tight">{post.title}</h1>
             <div className="flex items-center space-x-4 text-muted-foreground">
               <div className="flex items-center space-x-2">
                  <Avatar className="h-8 w-8">

@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -20,7 +21,7 @@ export default function AboutPage() {
   return (
     <div className="container mx-auto px-4 py-20">
       <header className="text-center mb-20">
-        <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent mb-4">
+        <h1 className="text-4xl md:text-6xl font-headline font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent mb-4">
           Our Story
         </h1>
         <p className="max-w-3xl mx-auto text-lg text-muted-foreground">
@@ -35,7 +36,7 @@ export default function AboutPage() {
                  <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
             </div>
           <div>
-            <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
+            <h2 className="text-3xl font-headline font-bold mb-4">Our Mission</h2>
             <p className="text-muted-foreground mb-4">
               To empower brands with innovative and elegant software solutions that captivate users and drive growth. We strive to be a trusted partner on your digital journey, translating complex challenges into seamless, beautiful realities.
             </p>
@@ -47,7 +48,7 @@ export default function AboutPage() {
       </section>
 
       <section id="timeline" className="mb-20">
-        <h2 className="text-3xl font-bold text-center mb-12">Our Journey</h2>
+        <h2 className="text-3xl font-headline font-bold text-center mb-12">Our Journey</h2>
         <div className="relative">
           <div className="absolute left-1/2 h-full w-0.5 bg-border -translate-x-1/2"></div>
           {timeline.map((item, index) => (
@@ -55,7 +56,7 @@ export default function AboutPage() {
               <div className={`w-5/12 ${index % 2 === 0 ? 'text-right pr-8' : 'text-left pl-8'}`}>
                 <Card className="p-6 bg-card/50 hover:shadow-primary/20 hover:shadow-lg transition-shadow">
                   <p className="text-sm font-semibold text-primary">{item.year}</p>
-                  <h3 className="text-xl font-bold my-1">{item.event}</h3>
+                  <h3 className="text-xl font-headline font-bold my-1">{item.event}</h3>
                   <p className="text-muted-foreground text-sm">{item.description}</p>
                 </Card>
               </div>
@@ -66,7 +67,7 @@ export default function AboutPage() {
       </section>
 
       <section id="team">
-        <h2 className="text-3xl font-bold text-center mb-12">Meet the Innovators</h2>
+        <h2 className="text-3xl font-headline font-bold text-center mb-12">Meet the Innovators</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {teamMembers.map((member) => (
             <Card key={member.name} className="text-center p-6 border-transparent bg-transparent hover:bg-card/50 transition-colors group">
@@ -74,7 +75,7 @@ export default function AboutPage() {
                   <AvatarImage src={member.avatar} alt={member.name} data-ai-hint={member.hint} />
                   <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-              <h3 className="text-lg font-bold">{member.name}</h3>
+              <h3 className="text-lg font-headline font-bold">{member.name}</h3>
               <p className="text-sm text-accent">{member.role}</p>
             </Card>
           ))}

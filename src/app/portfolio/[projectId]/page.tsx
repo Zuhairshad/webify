@@ -1,3 +1,4 @@
+
 import { PROJECTS } from '@/lib/constants';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -32,7 +33,7 @@ export default function ProjectDetailPage({ params }: { params: { projectId: str
 
       <article>
         <header className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{project.title}</h1>
+          <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4">{project.title}</h1>
           <p className="text-xl text-muted-foreground">{project.description}</p>
         </header>
 
@@ -48,13 +49,13 @@ export default function ProjectDetailPage({ params }: { params: { projectId: str
 
         <div className="grid md:grid-cols-3 gap-12">
           <div className="md:col-span-2">
-            <h2 className="text-2xl font-bold mb-4">About the Project</h2>
+            <h2 className="text-2xl font-headline font-bold mb-4">About the Project</h2>
             <div className="prose prose-invert max-w-none text-muted-foreground">
               <p>{project.details}</p>
             </div>
           </div>
           <div>
-            <h3 className="text-xl font-bold mb-4">Tech Stack</h3>
+            <h3 className="text-xl font-headline font-bold mb-4">Tech Stack</h3>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
                 <Badge key={tech} variant="default" className="bg-primary/20 text-primary hover:bg-primary/30">

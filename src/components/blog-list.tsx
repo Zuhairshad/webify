@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -35,7 +36,7 @@ export function BlogList() {
             </div>
             <div className="p-8 flex flex-col justify-center">
               <Badge variant="default" className="mb-4 w-fit">{featuredPost.category}</Badge>
-              <h2 className="text-3xl font-bold mb-4 group-hover:text-primary transition-colors">{featuredPost.title}</h2>
+              <h2 className="text-3xl font-headline font-bold mb-4 group-hover:text-primary transition-colors">{featuredPost.title}</h2>
               <p className="text-muted-foreground mb-4">{featuredPost.excerpt}</p>
               <p className="text-sm text-muted-foreground">{featuredPost.author} &bull; {featuredPost.date}</p>
             </div>
@@ -64,7 +65,7 @@ export function BlogList() {
               </div>
               <CardHeader>
                 <Badge variant="secondary" className="mb-2 w-fit">{post.category}</Badge>
-                <CardTitle className="text-xl group-hover:text-primary transition-colors">{post.title}</CardTitle>
+                <CardTitle className="text-xl group-hover:text-primary transition-colors font-headline">{post.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">{post.author} &bull; {post.date}</p>
