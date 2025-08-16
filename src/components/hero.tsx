@@ -108,13 +108,13 @@ export function AnimatedBackground() {
       window.removeEventListener('mousemove', handleMouseMove);
        window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
-      if (currentMount) {
+      if (currentMount && renderer.domElement) {
         currentMount.removeChild(renderer.domElement);
       }
     };
   }, []);
 
-  return <div ref={mountRef} className="fixed top-0 left-0 w-full h-screen -z-10" />
+  return <div ref={mountRef} className="fixed top-0 left-0 w-full h-full -z-10" />
 }
 
 
