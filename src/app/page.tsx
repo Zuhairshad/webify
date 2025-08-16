@@ -2,7 +2,7 @@
 
 import { Hero } from "@/components/hero";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Code, Palette, Rocket, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -70,20 +70,18 @@ export default function Home() {
               <p className="text-muted-foreground max-w-2xl mx-auto mb-24 text-lg text-center">We follow a structured and transparent process to ensure your project's success from start to finish.</p>
 
               <div className="relative">
-                  <div className="absolute left-1/2 -translate-x-1/2 top-0 h-full w-[2px] bg-border/50"></div>
                   
                   {processSteps.map((step, index) => (
-                      <div key={index} className={`mb-16 flex items-center w-full`}>
-                          <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                      <div key={index} className={`mb-16 flex items-center w-full justify-center`}>
+                          <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'order-3 pl-8 text-left'}`}>
                                <Card className="p-6 bg-transparent border-border/50 hover:shadow-primary/20 hover:shadow-lg transition-shadow">
                                   <h3 className="text-2xl font-headline font-bold mb-3 text-primary">{step.title}</h3>
                                   <p className="text-muted-foreground">{step.description}</p>
                               </Card>
                           </div>
-                          <div className="absolute left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-background border-4 border-primary flex items-center justify-center shadow-lg shadow-primary/30">
+                          <div className="w-16 h-16 mx-8 rounded-full bg-background border-4 border-primary flex items-center justify-center shadow-lg shadow-primary/30 z-10 order-2">
                               <step.icon className="w-8 h-8 text-primary" />
                           </div>
-                           <div className={`w-1/2 ${index % 2 === 0 ? 'pl-8' : 'pr-8'}`}></div>
                       </div>
                   ))}
               </div>
